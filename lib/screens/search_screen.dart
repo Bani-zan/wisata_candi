@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:wisata_candi/screens/detail_screen.dart';
+
 import '../data/candi_data.dart';
 import '../models/candi.dart';
 
@@ -72,13 +74,15 @@ class _SearchScreenState extends State<SearchScreen> {
                     horizontal: 16,
                     vertical: 12,
                   ),
-                  suffixIcon: IconButton(
-                    onPressed: () {
-                      _searchController.clear();
-                      _searchCandi('');
-                    },
-                    icon: const Icon(Icons.clear),
-                  ),
+                  suffixIcon: _searchQuery.isNotEmpty
+                      ? IconButton(
+                          onPressed: () {
+                            _searchController.clear();
+                            _searchCandi('');
+                          },
+                          icon: const Icon(Icons.clear),
+                        )
+                      : null,
                 ),
               ),
             ),
@@ -96,44 +100,54 @@ class _SearchScreenState extends State<SearchScreen> {
                     itemCount: _filteredCandis.length,
                     itemBuilder: (context, index) {
                       final candi = _filteredCandis[index];
-                      return Card(
-                        margin: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 4,
-                        ),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.all(8),
-                              width: 100,
-                              height: 100,
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(10),
-                                child: Image.asset(
-                                  candi.imageAsset,
-                                  fit: BoxFit.cover,
+                      return InkWell(
+                        onTap: () async {
+                          await Navigator.push(
+                            context, 
+                            MaterialPageRoute(
+                              builder: (context) => DetailScreen(candi: candi),
+                            ),
+                          );
+                        },
+                        child: Card(
+                          margin: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 4,
+                          ),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.all(8),
+                                width: 100,
+                                height: 100,
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(10),
+                                  child: Image.asset(
+                                    candi.imageAsset,
+                                    fit: BoxFit.cover,
+                                  ),
                                 ),
                               ),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    candi.name,
-                                    style: const TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.bold,
+                              Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      candi.name,
+                                      style: const TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.bold,
+                                      ),
                                     ),
-                                  ),
-                                  const SizedBox(height: 4),
-                                  Text(candi.location),
-                                ],
+                                    const SizedBox(height: 4),
+                                    Text(candi.location),
+                                  ],
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       );
                     },
